@@ -1,32 +1,26 @@
 {% assign trakt = site.data.trakt %}
 <section class="trakt">
   <h2>Qué estoy viendo</h2>
-  {% if trakt and trakt.shows.size > 0 %}
-    <ul class="trakt-shows">
-      {% for show in trakt.shows %}
-        <li class="trakt-show">
-          <a href="{{ show.url }}" class="trakt-poster" tabindex="-1" aria-hidden="true">
-            {% if show.poster %}
-              <img src="{{ show.poster }}" alt="" loading="lazy" width="100" height="150">
-            {% else %}
-              <span class="trakt-poster-empty">{{ show.title | slice: 0 }}</span>
-            {% endif %}
-          </a>
-          <div class="trakt-info">
-            <a href="{{ show.url }}" class="trakt-title">{{ show.title }}</a>
-            {% if show.year %}<span class="trakt-year">({{ show.year }})</span>{% endif %}
-            <p class="trakt-episode">
-              T{{ show.season }} · E{{ show.episode }}{% if show.episode_title %} — {{ show.episode_title }}{% endif %}
-            </p>
-            <time class="trakt-date" datetime="{{ show.watched_at }}">{% include spanish-date.html date=show.watched_at %}</time>
-          </div>
-        </li>
+  {% if trakt.in_progress and trakt.in_progress.size > 0 %}
+    <ul class="trakt-grid trakt-grid-progress">
+      {% for show in trakt.in_progress %}
+        {% include trakt-card.html show=show percent=true %}
       {% endfor %}
     </ul>
-    <p class="trakt-credit">
-      Vía <a href="https://trakt.tv/users/{{ trakt.username }}">Trakt</a>
-    </p>
   {% else %}
-    <p>Todavía no hay series que mostrar.</p>
+    <p>Ahora mismo no estoy viendo ninguna serie.</p>
+  {% endif %}
+
+  {% if trakt.completed and trakt.completed.size > 0 %}
+    <h2>Series vistas</h2>
+    <ul class="trakt-grid trakt-grid-completed">
+      {% for show in trakt.completed %}
+        {% include trakt-card.html show=show %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if trakt.username %}
+    <p class="trakt-credit">Vía <a href="https://trakt.tv/users/{{ trakt.username }}">Trakt</a></p>
   {% endif %}
 </section>

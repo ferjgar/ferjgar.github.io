@@ -3,69 +3,103 @@
 .trakt {
   margin-top: var(--spacer-3);
 
-  .trakt-shows {
+  .trakt-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-    gap: var(--spacer-2);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--spacer-2) var(--spacer);
+    margin: 0 0 var(--spacer-3);
     padding: 0;
     list-style: none;
   }
 
-  .trakt-show {
-    display: flex;
-    gap: var(--spacer);
-    align-items: flex-start;
+  .trakt-card {
+    margin: 0;
   }
 
-  .trakt-poster {
-    flex: 0 0 auto;
+  .trakt-card-link {
+    display: block;
+    color: inherit;
     text-decoration: none;
-    border: 0;
-    box-shadow: none;
 
-    img, .trakt-poster-empty {
+    &:hover, &:focus {
+      text-decoration: none;
+
+      img {
+        transform: scale(1.04);
+      }
+
+      .trakt-card-title {
+        color: var(--link-color);
+      }
+    }
+  }
+
+  .trakt-card-image {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: .75rem;
+    background: var(--code-bg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+
+    img {
       display: block;
-      width: 5rem;
-      aspect-ratio: 2 / 3;
-      height: auto;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: var(--border-radius);
-      background: var(--code-bg);
-    }
-
-    .trakt-poster-empty {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--ferjgar-font-family-title);
-      font-size: 2rem;
-      color: var(--gray-500);
+      transition: transform .2s ease;
     }
   }
 
-  .trakt-info {
-    @include underlined-link;
-    min-width: 0;
-  }
-
-  .trakt-title {
+  .trakt-card-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
     font-family: var(--ferjgar-font-family-title);
-    font-weight: bold;
+    font-size: 2rem;
+    color: var(--gray-500);
   }
 
-  .trakt-year, .trakt-date {
-    color: var(--gray-600);
-    font-size: .85em;
+  .trakt-card-title {
+    margin-top: .5rem;
+    font-size: .8em;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--heading-color);
+    display: flex;
+    white-space: pre;
   }
 
-  .trakt-episode {
-    margin: .25rem 0;
-    font-size: .9em;
+  .trakt-card-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trakt-card-percent {
+    flex: none;
   }
 
   .trakt-credit {
     @include underlined-link;
     font-size: .85em;
     color: var(--gray-600);
+  }
+
+  @media (max-width: 40em) {
+    // In progress: one per line, full width
+    .trakt-grid-progress {
+      grid-template-columns: minmax(0, 1fr);
+
+      .trakt-card-title {
+        font-size: 1em;
+      }
+    }
+
+    // Completed: two per line, five would be too small on a phone
+    .trakt-grid-completed {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }

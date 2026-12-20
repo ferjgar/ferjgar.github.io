@@ -1,0 +1,16 @@
+{% assign show = include.show %}
+<li class="trakt-card">
+  <a href="{{ show.url }}" class="trakt-card-link">
+    <span class="trakt-card-image">
+      {% if show.image %}
+        <img src="{{ show.image }}" alt="" loading="lazy" width="1280" height="720">
+      {% else %}
+        <span class="trakt-card-empty" aria-hidden="true">{{ show.title | slice: 0 }}</span>
+      {% endif %}
+    </span>
+    <span class="trakt-card-title" title="{{ show.title }}">
+      <span class="trakt-card-name">{{ show.title }}</span>
+      {%- if include.percent %}<span class="trakt-card-percent"> - {{ show.percent }}%</span>{% endif %}
+    </span>
+  </a>
+</li>
