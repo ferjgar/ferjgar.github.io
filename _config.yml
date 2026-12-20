@@ -6,6 +6,7 @@ exclude:
   - Gemfile.lock
   - LICENSE.md
   - README.md
+  - scripts
 
 paginate: 2
 paginate_path: /pag/:num

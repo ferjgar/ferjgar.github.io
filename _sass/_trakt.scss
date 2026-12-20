@@ -1,0 +1,71 @@
+// "Now watching" section, data from _data/trakt.json
+
+.trakt {
+  margin-top: var(--spacer-3);
+
+  .trakt-shows {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: var(--spacer-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .trakt-show {
+    display: flex;
+    gap: var(--spacer);
+    align-items: flex-start;
+  }
+
+  .trakt-poster {
+    flex: 0 0 auto;
+    text-decoration: none;
+    border: 0;
+    box-shadow: none;
+
+    img, .trakt-poster-empty {
+      display: block;
+      width: 5rem;
+      aspect-ratio: 2 / 3;
+      height: auto;
+      object-fit: cover;
+      border-radius: var(--border-radius);
+      background: var(--code-bg);
+    }
+
+    .trakt-poster-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ferjgar-font-family-title);
+      font-size: 2rem;
+      color: var(--gray-500);
+    }
+  }
+
+  .trakt-info {
+    @include underlined-link;
+    min-width: 0;
+  }
+
+  .trakt-title {
+    font-family: var(--ferjgar-font-family-title);
+    font-weight: bold;
+  }
+
+  .trakt-year, .trakt-date {
+    color: var(--gray-600);
+    font-size: .85em;
+  }
+
+  .trakt-episode {
+    margin: .25rem 0;
+    font-size: .9em;
+  }
+
+  .trakt-credit {
+    @include underlined-link;
+    font-size: .85em;
+    color: var(--gray-600);
+  }
+}

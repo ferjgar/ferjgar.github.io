@@ -1,0 +1,56 @@
+{
+  "updated_at": "2026-12-20T23:22:16.335Z",
+  "username": "ferjgar",
+  "shows": [
+    {
+      "title": "Trinity",
+      "year": 2026,
+      "url": "https://trakt.tv/shows/trinity-2026",
+      "poster": "https://media.trakt.tv/shows/289469/medium/poster.webp",
+      "season": 1,
+      "episode": 7,
+      "episode_title": "Bigger than Countries",
+      "watched_at": "2026-12-20T20:25:00.000Z"
+    },
+    {
+      "title": "Peacemaker",
+      "year": 2022,
+      "url": "https://trakt.tv/shows/peacemaker-2022",
+      "poster": "https://media.trakt.tv/shows/169009/medium/poster.webp",
+      "season": 1,
+      "episode": 1,
+      "episode_title": "A Whole New Whirled",
+      "watched_at": "2026-11-18T22:10:00.000Z"
+    },
+    {
+      "title": "House of the Dragon",
+      "year": 2022,
+      "url": "https://trakt.tv/shows/house-of-the-dragon",
+      "poster": "https://media.trakt.tv/shows/154574/medium/poster.webp",
+      "season": 3,
+      "episode": 4,
+      "episode_title": "Tumbleton",
+      "watched_at": "2026-10-03T23:10:00.000Z"
+    },
+    {
+      "title": "The Handmaid's Tale",
+      "year": 2017,
+      "url": "https://trakt.tv/shows/the-handmaid-s-tale",
+      "poster": "https://media.trakt.tv/shows/113938/medium/poster.webp",
+      "season": 4,
+      "episode": 4,
+      "episode_title": "Milk",
+      "watched_at": "2026-06-22T22:15:00.000Z"
+    },
+    {
+      "title": "I Will Find You",
+      "year": 2026,
+      "url": "https://trakt.tv/shows/i-will-find-you",
+      "poster": "https://media.trakt.tv/shows/265319/medium/poster.webp",
+      "season": 1,
+      "episode": 5,
+      "episode_title": "Episode 5",
+      "watched_at": "2026-06-19T22:14:00.000Z"
+    }
+  ]
+}
