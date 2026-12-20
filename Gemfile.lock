@@ -288,12 +288,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
-  base64
-  bigdecimal
-  csv
   github-pages
-  logger
-  webrick
 
 BUNDLED WITH
   4.1.0
