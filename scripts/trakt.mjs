@@ -16,6 +16,14 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// Local runs read the settings from .env (gitignored); in GitHub Actions they
+// come from the workflow env and there is no .env file.
+try {
+  process.loadEnvFile(join(ROOT, '.env'));
+} catch {}
+
 const {
   TRAKT_CLIENT_ID,
   TRAKT_USERNAME,
@@ -31,47 +39,48 @@ if (!TRAKT_CLIENT_ID || !TRAKT_USERNAME) {
 const OUTPUT = join(dirname(fileURLToPath(import.meta.url)), '..', '_data', 'trakt.json');
 const limit = Number(TRAKT_LIMIT);
 
-// Every show the user has watched, with the episodes watched per season,
-// the number of aired episodes (extended=full) and its images.
-const url = new URL(`/users/${encodeURIComponent(TRAKT_USERNAME)}/watched/shows`, TRAKT_API_URL);
-url.searchParams.set('extended', 'full,images');
+const headers = {
+  'Content-Type': 'application/json',
+  'trakt-api-version': '2',
+  'trakt-api-key': TRAKT_CLIENT_ID,
+  'User-Agent': 'ferjgar.rocks/1.0',
+};
 
-const res = await fetch(url, {
-  headers: {
-    'Content-Type': 'application/json',
-    'trakt-api-version': '2',
-    'trakt-api-key': TRAKT_CLIENT_ID,
-    'User-Agent': 'ferjgar.rocks/1.0',
-  },
-});
-
-if (!res.ok) {
-  console.error(`Trakt API error: ${res.status} ${res.statusText}`);
-  process.exit(1);
+async function trakt(path, params = {}) {
+  const url = new URL(path, TRAKT_API_URL);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  const res = await fetch(url, { headers });
+  if (!res.ok) throw new Error(`Trakt API error on ${url.pathname}: ${res.status} ${res.statusText}`);
+  return res.json();
 }
 
-const watched = await res.json();
+let previous = null;
+try {
+  previous = JSON.parse(await readFile(OUTPUT, 'utf8'));
+} catch {}
 
-// Trakt image paths come without protocol, e.g. "media.trakt.tv/shows/123/medium/fanart.webp"
-const image = (path) => (path ? `https://${path.replace(/^https?:\/\//, '')}` : null);
+// Every show the user has watched, with the episodes watched per season and
+// the number of aired episodes. This endpoint only accepts extended=noseasons,
+// so images are fetched per show below.
+const watched = await trakt(`/users/${encodeURIComponent(TRAKT_USERNAME)}/watched/shows`);
 
 const shows = watched
-  .map(({ show, seasons = [], last_watched_at, reset_at }) => {
+  .map(({ show, seasons, last_watched_at, reset_at }) => {
     // Count distinct regular episodes (no specials). If the progress was reset
     // to rewatch the show, only episodes watched after the reset count.
-    const watchedEpisodes = seasons
+    const watchedEpisodes = (seasons || [])
       .filter((s) => s.number > 0)
       .flatMap((s) => s.episodes)
       .filter((e) => !reset_at || e.last_watched_at > reset_at).length;
     const aired = show.aired_episodes || 0;
     // Floor so a show is only 100% when every aired episode is watched.
     const percent = aired ? Math.min(100, Math.floor((watchedEpisodes / aired) * 100)) : 0;
-    const images = show.images || {};
     return {
+      id: show.ids.trakt,
       title: show.title,
       year: show.year,
       url: `https://trakt.tv/shows/${show.ids.slug}`,
-      image: image(images.fanart?.[0] || images.thumb?.[0] || images.banner?.[0]),
+      image: null,
       watched_episodes: watchedEpisodes,
       aired_episodes: aired,
       percent,
@@ -81,17 +90,45 @@ const shows = watched
   })
   .sort((a, b) => b.last_watched_at.localeCompare(a.last_watched_at));
 
+// Guard against an unexpected response shape: never publish everything at 0%.
+if (shows.length && shows.every((s) => s.watched_episodes === 0)) {
+  console.error('No watched episodes found in the Trakt response (missing "seasons"?). Not writing the file.');
+  console.error(JSON.stringify(watched[0], null, 2).slice(0, 1500));
+  process.exit(1);
+}
+
 const data = {
   in_progress: shows.filter((s) => !s.completed).slice(0, limit),
   completed: shows.filter((s) => s.completed),
 };
 
-// Only rewrite the file when the shows change, so the workflow commits nothing otherwise.
-let previous = null;
-try {
-  previous = JSON.parse(await readFile(OUTPUT, 'utf8'));
-} catch {}
+// Landscape image (fanart) for each displayed show. Reuse the ones already in
+// _data/trakt.json and only ask Trakt for new shows.
+const knownImages = new Map(
+  [...(previous?.in_progress || []), ...(previous?.completed || [])]
+    .filter((s) => s.id && s.image)
+    .map((s) => [s.id, s.image]),
+);
 
+// Trakt image paths come without protocol, e.g. "media.trakt.tv/shows/123/medium/fanart.webp"
+const image = (path) => (path ? `https://${path.replace(/^https?:\/\//, '')}` : null);
+
+const displayed = [...data.in_progress, ...data.completed];
+const queue = displayed.filter((s) => !(s.image = knownImages.get(s.id) || null));
+await Promise.all(
+  Array.from({ length: 5 }, async () => {
+    for (let s; (s = queue.shift()); ) {
+      try {
+        const { images = {} } = await trakt(`/shows/${s.id}`, { extended: 'images' });
+        s.image = image(images.fanart?.[0] || images.thumb?.[0] || images.banner?.[0]);
+      } catch (err) {
+        console.warn(`No image for ${s.title}: ${err.message}`);
+      }
+    }
+  }),
+);
+
+// Only rewrite the file when the shows change, so the workflow commits nothing otherwise.
 const same =
   previous &&
   JSON.stringify(previous.in_progress) === JSON.stringify(data.in_progress) &&
