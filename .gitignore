@@ -4,3 +4,4 @@ _site
 .vagrant
 .env
 .trakt-token.json
+Gemfile.lock
