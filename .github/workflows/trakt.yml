@@ -9,9 +9,11 @@ permissions:
   contents: write
   pages: write
 
+# Never cancel a running update: it may have just refreshed the single-use
+# Trakt token and still have to save it.
 concurrency:
   group: trakt
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -24,10 +26,21 @@ jobs:
           node-version: 22
 
       - name: Fetch latest shows from Trakt
+        id: trakt
         run: node scripts/trakt.mjs
         env:
           TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
           TRAKT_USERNAME: ${{ vars.TRAKT_USERNAME }}
+          TRAKT_TOKEN: ${{ secrets.TRAKT_TOKEN }}
+
+      # The script refreshes the token when it is about to expire. The old
+      # refresh token stops working, so the new one must replace the secret,
+      # even if a later part of the script failed.
+      - name: Save refreshed Trakt token
+        if: always() && steps.trakt.outputs.token_refreshed == 'true'
+        run: gh secret set TRAKT_TOKEN --repo "${{ github.repository }}" < .trakt-token.json
+        env:
+          GH_TOKEN: ${{ secrets.TRAKT_SECRETS_PAT }}
 
       - name: Commit changes
         id: commit
