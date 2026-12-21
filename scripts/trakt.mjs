@@ -36,7 +36,7 @@ if (!TRAKT_CLIENT_ID || !TRAKT_USERNAME) {
   process.exit(1);
 }
 
-const OUTPUT = join(dirname(fileURLToPath(import.meta.url)), '..', '_data', 'trakt.json');
+const OUTPUT = join(ROOT, '_data', 'trakt.json');
 const limit = Number(TRAKT_LIMIT);
 
 const headers = {
@@ -59,19 +59,35 @@ try {
   previous = JSON.parse(await readFile(OUTPUT, 'utf8'));
 } catch {}
 
-// Every show the user has watched, with the episodes watched per season and
-// the number of aired episodes. This endpoint only accepts extended=noseasons,
-// so images are fetched per show below.
-const watched = await trakt(`/users/${encodeURIComponent(TRAKT_USERNAME)}/watched/shows`);
+const user = encodeURIComponent(TRAKT_USERNAME);
+
+// Every show the user has watched: title, ids, aired episodes, last watched date.
+// Without OAuth this endpoint does not include the watched episodes ("seasons").
+const watched = await trakt(`/users/${user}/watched/shows`);
+
+// Watched episodes per show, from the minimal variant of the same endpoint:
+// { [showId]: { ["<seasonId>|<seasonNumber>"]: { [episodeId]: [watchedAt, ...] } } }
+const episodesByShow = {};
+for (let page = 1; ; page++) {
+  const chunk = await trakt(`/users/${user}/watched/shows`, {
+    extended: 'min',
+    season_numbers: 'true',
+    limit: '100',
+    page: String(page),
+  });
+  Object.assign(episodesByShow, chunk);
+  if (Object.keys(chunk).length < 100) break;
+}
 
 const shows = watched
-  .map(({ show, seasons, last_watched_at, reset_at }) => {
-    // Count distinct regular episodes (no specials). If the progress was reset
-    // to rewatch the show, only episodes watched after the reset count.
-    const watchedEpisodes = (seasons || [])
-      .filter((s) => s.number > 0)
-      .flatMap((s) => s.episodes)
-      .filter((e) => !reset_at || e.last_watched_at > reset_at).length;
+  .map(({ show, last_watched_at, reset_at }) => {
+    // Count distinct regular episodes (season 0 are specials). If the progress
+    // was reset to rewatch the show, only episodes watched after the reset count.
+    const seasons = Object.entries(episodesByShow[show.ids.trakt] || {});
+    const watchedEpisodes = seasons
+      .filter(([key]) => Number(key.split('|')[1]) > 0)
+      .flatMap(([, episodes]) => Object.values(episodes))
+      .filter((dates) => !reset_at || dates.some((d) => d > reset_at)).length;
     const aired = show.aired_episodes || 0;
     // Floor so a show is only 100% when every aired episode is watched.
     const percent = aired ? Math.min(100, Math.floor((watchedEpisodes / aired) * 100)) : 0;
@@ -92,8 +108,8 @@ const shows = watched
 
 // Guard against an unexpected response shape: never publish everything at 0%.
 if (shows.length && shows.every((s) => s.watched_episodes === 0)) {
-  console.error('No watched episodes found in the Trakt response (missing "seasons"?). Not writing the file.');
-  console.error(JSON.stringify(watched[0], null, 2).slice(0, 1500));
+  console.error('No watched episodes found in the Trakt response. Not writing the file.');
+  console.error(JSON.stringify(episodesByShow).slice(0, 1500));
   process.exit(1);
 }
 
