@@ -7,10 +7,10 @@
       {% else %}
         <span class="trakt-card-empty" aria-hidden="true">{{ show.title | slice: 0 }}</span>
       {% endif %}
+      {% if include.percent %}
+        <span class="trakt-card-badge" aria-label="{{ show.percent }}% visto">{{ show.percent }}%</span>
+      {% endif %}
     </span>
-    <span class="trakt-card-title" title="{{ show.title }}">
-      <span class="trakt-card-name">{{ show.title }}</span>
-      {%- if include.percent %}<span class="trakt-card-percent"> - {{ show.percent }}%</span>{% endif %}
-    </span>
+    <span class="trakt-card-title">{{ show.title }}</span>
   </a>
 </li>

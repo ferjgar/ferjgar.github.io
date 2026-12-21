@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T23:58:53.929Z",
+  "updated_at": "2026-12-21T00:12:13.537Z",
   "username": "ferjgar",
   "in_progress": [
     {
       "id": 169009,
-      "title": "Peacemaker",
+      "title": "El Pacificador",
       "year": 2022,
       "url": "https://trakt.tv/shows/peacemaker-2022",
       "image": "https://media.trakt.tv/shows/169009/medium/fanart.webp",
@@ -12,11 +12,12 @@
       "aired_episodes": 16,
       "percent": 6,
       "completed": false,
-      "last_watched_at": "2026-11-18T22:10:00.000Z"
+      "last_watched_at": "2026-11-18T22:10:00.000Z",
+      "original_title": "Peacemaker"
     },
     {
       "id": 154574,
-      "title": "House of the Dragon",
+      "title": "La casa del dragón",
       "year": 2022,
       "url": "https://trakt.tv/shows/house-of-the-dragon",
       "image": "https://media.trakt.tv/shows/154574/medium/fanart.webp",
@@ -24,11 +25,12 @@
       "aired_episodes": 26,
       "percent": 84,
       "completed": false,
-      "last_watched_at": "2026-10-03T23:10:00.000Z"
+      "last_watched_at": "2026-10-03T23:10:00.000Z",
+      "original_title": "House of the Dragon"
     },
     {
       "id": 113938,
-      "title": "The Handmaid's Tale",
+      "title": "El cuento de la criada",
       "year": 2017,
       "url": "https://trakt.tv/shows/the-handmaid-s-tale",
       "image": "https://media.trakt.tv/shows/113938/medium/fanart.webp",
@@ -36,11 +38,12 @@
       "aired_episodes": 66,
       "percent": 60,
       "completed": false,
-      "last_watched_at": "2026-06-22T22:15:00.000Z"
+      "last_watched_at": "2026-06-22T22:15:00.000Z",
+      "original_title": "The Handmaid's Tale"
     },
     {
       "id": 265319,
-      "title": "I Will Find You",
+      "title": "Te encontraré",
       "year": 2026,
       "url": "https://trakt.tv/shows/i-will-find-you",
       "image": "https://media.trakt.tv/shows/265319/medium/fanart.webp",
@@ -48,19 +51,8 @@
       "aired_episodes": 8,
       "percent": 62,
       "completed": false,
-      "last_watched_at": "2026-06-19T22:14:00.000Z"
-    },
-    {
-      "id": 104439,
-      "title": "Stranger Things",
-      "year": 2016,
-      "url": "https://trakt.tv/shows/stranger-things",
-      "image": "https://media.trakt.tv/shows/104439/medium/fanart.webp",
-      "watched_episodes": 26,
-      "aired_episodes": 42,
-      "percent": 61,
-      "completed": false,
-      "last_watched_at": "2026-04-28T18:33:00.000Z"
+      "last_watched_at": "2026-06-19T22:14:00.000Z",
+      "original_title": "I Will Find You"
     }
   ],
   "completed": [
@@ -74,11 +66,12 @@
       "aired_episodes": 7,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2026-12-20T20:25:00.000Z"
+      "last_watched_at": "2026-12-20T20:25:00.000Z",
+      "original_title": "Trinity"
     },
     {
       "id": 248410,
-      "title": "Pubertat",
+      "title": "Pubertad",
       "year": 2025,
       "url": "https://trakt.tv/shows/pubertat",
       "image": "https://media.trakt.tv/shows/248410/medium/fanart.webp",
@@ -86,7 +79,8 @@
       "aired_episodes": 6,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2026-04-09T00:26:00.000Z"
+      "last_watched_at": "2026-04-09T00:26:00.000Z",
+      "original_title": "Pubertat"
     },
     {
       "id": 122553,
@@ -98,11 +92,12 @@
       "aired_episodes": 65,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2026-04-08T22:25:00.000Z"
+      "last_watched_at": "2026-04-08T22:25:00.000Z",
+      "original_title": "Cobra Kai"
     },
     {
       "id": 204141,
-      "title": "A Knight of the Seven Kingdoms",
+      "title": "El caballero de los Siete Reinos",
       "year": 2026,
       "url": "https://trakt.tv/shows/a-knight-of-the-seven-kingdoms",
       "image": "https://media.trakt.tv/shows/204141/medium/fanart.webp",
@@ -110,11 +105,12 @@
       "aired_episodes": 6,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2026-03-15T21:33:00.000Z"
+      "last_watched_at": "2026-03-15T21:33:00.000Z",
+      "original_title": "A Knight of the Seven Kingdoms"
     },
     {
       "id": 4583,
-      "title": "Lost",
+      "title": "Perdidos",
       "year": 2004,
       "url": "https://trakt.tv/shows/lost-2004",
       "image": "https://media.trakt.tv/shows/4583/medium/fanart.webp",
@@ -122,11 +118,12 @@
       "aired_episodes": 118,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2025-12-03T10:16:17.000Z"
+      "last_watched_at": "2025-12-03T10:16:17.000Z",
+      "original_title": "Lost"
     },
     {
       "id": 146518,
-      "title": "WandaVision",
+      "title": "Bruja Escarlata y Visión",
       "year": 2021,
       "url": "https://trakt.tv/shows/wandavision",
       "image": "https://media.trakt.tv/shows/146518/medium/fanart.webp",
@@ -134,7 +131,8 @@
       "aired_episodes": 9,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2025-12-03T10:15:51.000Z"
+      "last_watched_at": "2025-12-03T10:15:51.000Z",
+      "original_title": "WandaVision"
     },
     {
       "id": 41793,
@@ -146,7 +144,8 @@
       "aired_episodes": 33,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2025-11-21T22:48:00.000Z"
+      "last_watched_at": "2025-11-21T22:48:00.000Z",
+      "original_title": "Black Mirror"
     },
     {
       "id": 206561,
@@ -158,11 +157,12 @@
       "aired_episodes": 7,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2025-10-21T21:05:51.000Z"
+      "last_watched_at": "2025-10-21T21:05:51.000Z",
+      "original_title": "Task"
     },
     {
       "id": 222925,
-      "title": "Superstar",
+      "title": "Superestar",
       "year": 2025,
       "url": "https://trakt.tv/shows/superstar-2025",
       "image": "https://media.trakt.tv/shows/222925/medium/fanart.webp",
@@ -170,11 +170,12 @@
       "aired_episodes": 6,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2025-08-31T14:32:09.000Z"
+      "last_watched_at": "2025-08-31T14:32:09.000Z",
+      "original_title": "Superstar"
     },
     {
       "id": 282738,
-      "title": "Fred and Rose West: A British Horror Story",
+      "title": "Fred y Rose West: Una historia británica de terror",
       "year": 2025,
       "url": "https://trakt.tv/shows/fred-and-rose-west-a-british-horror-story",
       "image": "https://media.trakt.tv/shows/282738/medium/fanart.webp",
@@ -182,7 +183,8 @@
       "aired_episodes": 3,
       "percent": 100,
       "completed": true,
-      "last_watched_at": "2025-08-31T11:35:00.000Z"
+      "last_watched_at": "2025-08-31T11:35:00.000Z",
+      "original_title": "Fred and Rose West: A British Horror Story"
     }
   ]
 }

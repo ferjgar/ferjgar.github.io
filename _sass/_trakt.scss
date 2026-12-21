@@ -5,7 +5,7 @@
 
   .trakt-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--spacer-2) var(--spacer);
     margin: 0 0 var(--spacer-3);
     padding: 0;
@@ -35,6 +35,7 @@
   }
 
   .trakt-card-image {
+    position: relative;
     display: block;
     aspect-ratio: 16 / 9;
     overflow: hidden;
@@ -61,24 +62,29 @@
     color: var(--gray-500);
   }
 
-  .trakt-card-title {
-    margin-top: .5rem;
-    font-size: .8em;
+  // Watched percentage, bottom right corner of the image
+  .trakt-card-badge {
+    position: absolute;
+    right: .4rem;
+    bottom: .4rem;
+    padding: .1rem .45rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: .7rem;
     font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .trakt-card-title {
+    display: block;
+    margin-top: .5rem;
+    font-size: .8rem;
+    font-weight: 200;
     line-height: 1.3;
     color: var(--heading-color);
-    display: flex;
-    white-space: pre;
-  }
-
-  .trakt-card-name {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .trakt-card-percent {
-    flex: none;
   }
 
   .trakt-credit {
@@ -93,11 +99,11 @@
       grid-template-columns: minmax(0, 1fr);
 
       .trakt-card-title {
-        font-size: 1em;
+        font-size: .9rem;
       }
     }
 
-    // Completed: two per line, five would be too small on a phone
+    // Completed: two per line, four would be too small on a phone
     .trakt-grid-completed {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

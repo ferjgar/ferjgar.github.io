@@ -9,7 +9,7 @@
 //   TRAKT_CLIENT_ID  Client ID of a Trakt API app (https://trakt.tv/oauth/applications)
 //   TRAKT_USERNAME   Trakt username (the profile must be public)
 // Optional:
-//   TRAKT_LIMIT      Number of in-progress shows to keep (default 5)
+//   TRAKT_LIMIT      Number of in-progress shows to keep (default 4, one row)
 //   TRAKT_API_URL    API base URL (default https://api.trakt.tv)
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -27,7 +27,7 @@ try {
 const {
   TRAKT_CLIENT_ID,
   TRAKT_USERNAME,
-  TRAKT_LIMIT = '5',
+  TRAKT_LIMIT = '4',
   TRAKT_API_URL = 'https://api.trakt.tv',
 } = process.env;
 
@@ -118,19 +118,34 @@ const data = {
   completed: shows.filter((s) => s.completed),
 };
 
-// Landscape image (fanart) for each displayed show. Reuse the ones already in
-// _data/trakt.json and only ask Trakt for new shows.
-const knownImages = new Map(
+// Spanish title and landscape image (fanart) for each displayed show. Reuse
+// what is already in _data/trakt.json and only ask Trakt about new shows.
+const known = new Map(
   [...(previous?.in_progress || []), ...(previous?.completed || [])]
-    .filter((s) => s.id && s.image)
-    .map((s) => [s.id, s.image]),
+    .filter((s) => s.id && s.original_title !== undefined)
+    .map((s) => [s.id, s]),
 );
 
 // Trakt image paths come without protocol, e.g. "media.trakt.tv/shows/123/medium/fanart.webp"
 const image = (path) => (path ? `https://${path.replace(/^https?:\/\//, '')}` : null);
 
+// Prefer the title used in Spain, then any other Spanish one.
+const spanishTitle = (translations) =>
+  (translations.find((t) => t.country === 'es') || translations.find((t) => t.title))?.title || null;
+
 const displayed = [...data.in_progress, ...data.completed];
-const queue = displayed.filter((s) => !(s.image = knownImages.get(s.id) || null));
+const queue = [];
+for (const s of displayed) {
+  s.original_title = s.title;
+  const cached = known.get(s.id);
+  if (cached) {
+    s.title = cached.title;
+    s.image = cached.image;
+  } else {
+    queue.push(s);
+  }
+}
+
 await Promise.all(
   Array.from({ length: 5 }, async () => {
     for (let s; (s = queue.shift()); ) {
@@ -139,6 +154,11 @@ await Promise.all(
         s.image = image(images.fanart?.[0] || images.thumb?.[0] || images.banner?.[0]);
       } catch (err) {
         console.warn(`No image for ${s.title}: ${err.message}`);
+      }
+      try {
+        s.title = spanishTitle(await trakt(`/shows/${s.id}/translations/es`)) || s.original_title;
+      } catch (err) {
+        console.warn(`No Spanish title for ${s.title}: ${err.message}`);
       }
     }
   }),
