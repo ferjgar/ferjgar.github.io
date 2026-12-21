@@ -1,6 +1,7 @@
 {% assign trakt = site.data.trakt %}
+{% assign trakt_profile = "https://app.trakt.tv/profile/" | append: trakt.username %}
 <section class="trakt">
-  <h2>Qué estoy viendo</h2>
+  <h2>Qué estoy viendo (<a href="{{ trakt_profile }}/progress">Trakt</a>)</h2>
   {% if trakt.in_progress and trakt.in_progress.size > 0 %}
     <ul class="trakt-grid trakt-grid-progress">
       {% for show in trakt.in_progress %}
@@ -12,15 +13,11 @@
   {% endif %}
 
   {% if trakt.completed and trakt.completed.size > 0 %}
-    <h2>Series vistas</h2>
+    <h2>Qué he visto (<a href="{{ trakt_profile }}/history">Trakt</a>)</h2>
     <ul class="trakt-grid trakt-grid-completed">
       {% for show in trakt.completed %}
         {% include trakt-card.html show=show %}
       {% endfor %}
     </ul>
-  {% endif %}
-
-  {% if trakt.username %}
-    <p class="trakt-credit">Vía <a href="https://trakt.tv/users/{{ trakt.username }}">Trakt</a></p>
   {% endif %}
 </section>

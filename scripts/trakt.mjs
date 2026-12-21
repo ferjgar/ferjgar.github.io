@@ -2,7 +2,7 @@
 // so Jekyll can render them at build time (see .github/workflows/trakt.yml).
 //
 // Output:
-//   in_progress  latest shows not fully watched yet (newest first, TRAKT_LIMIT of them)
+//   in_progress  shows not fully watched yet (newest first)
 //   completed    every show with all its aired episodes watched (newest first)
 //
 // Signed in with OAuth (run scripts/trakt-auth.mjs once) it reads your whole
@@ -14,7 +14,7 @@
 //   TRAKT_USERNAME       Trakt username (required)
 //   TRAKT_TOKEN          OAuth token as JSON, used when .trakt-token.json is missing
 //   TRAKT_CLIENT_SECRET  Only if your app needs it to refresh the token
-//   TRAKT_LIMIT          Number of in-progress shows to keep (default 4, one row)
+//   TRAKT_LIMIT          Max in-progress shows to keep (default 0, all of them)
 //
 // The access token lasts 7 days and refresh tokens are single use. Only the
 // GitHub Action refreshes it (when it has less than 2 days left), writes the new
@@ -38,7 +38,7 @@ const {
   TRAKT_CLIENT_SECRET,
   TRAKT_USERNAME,
   TRAKT_TOKEN,
-  TRAKT_LIMIT = '4',
+  TRAKT_LIMIT = '0',
   TRAKT_REDIRECT_URI = 'urn:ietf:wg:oauth:2.0:oob',
   TRAKT_API_URL = 'https://api.trakt.tv',
   TRAKT_AUTH_URL = 'https://auth.trakt.tv',
@@ -259,7 +259,7 @@ const shows = source
     id: s.id,
     title: s.title,
     year: s.year,
-    url: `https://trakt.tv/shows/${s.slug}`,
+    url: `https://app.trakt.tv/shows/${s.slug}`,
     image: s.image,
     watched_episodes: s.watched,
     aired_episodes: s.aired,
@@ -277,7 +277,9 @@ if (shows.length && shows.every((s) => s.watched_episodes === 0)) {
 }
 
 const data = {
-  in_progress: shows.filter((s) => !s.completed).slice(0, limit),
+  // Started means at least one regular episode watched: Trakt also lists shows
+  // where you only watched specials, with 0 episodes and no date.
+  in_progress: shows.filter((s) => !s.completed && s.watched_episodes > 0).slice(0, limit || undefined),
   completed: shows.filter((s) => s.completed),
 };
 

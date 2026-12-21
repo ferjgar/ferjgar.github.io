@@ -87,10 +87,9 @@
     color: var(--heading-color);
   }
 
-  .trakt-credit {
+  // "(Trakt)" link in the section titles
+  h2 {
     @include underlined-link;
-    font-size: .85em;
-    color: var(--gray-600);
   }
 
   @media (max-width: 40em) {
