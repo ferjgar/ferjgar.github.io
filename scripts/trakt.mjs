@@ -2,7 +2,8 @@
 // so Jekyll can render them at build time (see .github/workflows/trakt.yml).
 //
 // Output:
-//   in_progress  shows not fully watched yet (newest first)
+//   in_progress  shows not fully watched yet with an episode watched in the last
+//                TRAKT_RECENT_MONTHS, at least TRAKT_MIN of them (newest first)
 //   completed    every show with all its aired episodes watched (newest first)
 //
 // Signed in with OAuth (run scripts/trakt-auth.mjs once) it reads your whole
@@ -14,7 +15,9 @@
 //   TRAKT_USERNAME       Trakt username (required)
 //   TRAKT_TOKEN          OAuth token as JSON, used when .trakt-token.json is missing
 //   TRAKT_CLIENT_SECRET  Only if your app needs it to refresh the token
-//   TRAKT_LIMIT          Max in-progress shows to keep (default 0, all of them)
+//   TRAKT_RECENT_MONTHS  In progress = watched in the last N months (default 6)
+//   TRAKT_MIN            Show at least this many in progress, even if older (default 4)
+//   TRAKT_LIMIT          Max in-progress shows to keep (default 0, no limit)
 //
 // The access token lasts 7 days and refresh tokens are single use. Only the
 // GitHub Action refreshes it (when it has less than 2 days left), writes the new
@@ -38,6 +41,8 @@ const {
   TRAKT_CLIENT_SECRET,
   TRAKT_USERNAME,
   TRAKT_TOKEN,
+  TRAKT_RECENT_MONTHS = '6',
+  TRAKT_MIN = '4',
   TRAKT_LIMIT = '0',
   TRAKT_REDIRECT_URI = 'urn:ietf:wg:oauth:2.0:oob',
   TRAKT_API_URL = 'https://api.trakt.tv',
@@ -276,10 +281,20 @@ if (shows.length && shows.every((s) => s.watched_episodes === 0)) {
   process.exit(1);
 }
 
+// Started means at least one regular episode watched: Trakt also lists shows
+// where you only watched specials, with 0 episodes and no date. Of those, keep
+// the ones watched in the last months; if there are too few, the latest ones.
+function inProgress() {
+  const started = shows.filter((s) => !s.completed && s.watched_episodes > 0);
+  const since = new Date();
+  since.setMonth(since.getMonth() - Number(TRAKT_RECENT_MONTHS));
+  const recent = started.filter((s) => s.last_watched_at >= since.toISOString());
+  const list = recent.length >= Number(TRAKT_MIN) ? recent : started.slice(0, Number(TRAKT_MIN));
+  return list.slice(0, limit || undefined);
+}
+
 const data = {
-  // Started means at least one regular episode watched: Trakt also lists shows
-  // where you only watched specials, with 0 episodes and no date.
-  in_progress: shows.filter((s) => !s.completed && s.watched_episodes > 0).slice(0, limit || undefined),
+  in_progress: inProgress(),
   completed: shows.filter((s) => s.completed),
 };
 
