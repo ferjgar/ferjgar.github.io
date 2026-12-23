@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-21T00:43:09.221Z",
+  "updated_at": "2026-12-23T13:46:39.565Z",
   "username": "ferjgar",
   "in_progress": [
+    {
+      "id": 194518,
+      "title": "Percy Jackson y los dioses del Olimpo",
+      "year": 2023,
+      "url": "https://app.trakt.tv/shows/percy-jackson-and-the-olympians",
+      "image": "https://media.trakt.tv/shows/194518/medium/fanart.webp",
+      "watched_episodes": 22,
+      "aired_episodes": 24,
+      "percent": 91,
+      "completed": false,
+      "last_watched_at": "2026-12-23T10:21:00.000Z",
+      "original_title": "Percy Jackson and the Olympians"
+    },
     {
       "id": 169009,
       "title": "El Pacificador",
@@ -40,19 +53,6 @@
       "completed": false,
       "last_watched_at": "2026-06-22T22:15:00.000Z",
       "original_title": "The Handmaid's Tale"
-    },
-    {
-      "id": 104439,
-      "title": "Stranger Things",
-      "year": 2016,
-      "url": "https://app.trakt.tv/shows/stranger-things",
-      "image": "https://media.trakt.tv/shows/104439/medium/fanart.webp",
-      "watched_episodes": 26,
-      "aired_episodes": 42,
-      "percent": 61,
-      "completed": false,
-      "last_watched_at": "2026-04-28T18:33:00.000Z",
-      "original_title": "Stranger Things"
     }
   ],
   "completed": [
